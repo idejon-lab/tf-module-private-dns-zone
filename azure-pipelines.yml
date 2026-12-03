@@ -1,0 +1,15 @@
+# Standalone personal-lab validation starter; not a deployment gate.
+# Configure a pinned Terraform installation on the agent before enabling this pipeline.
+trigger: none
+pr: none
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - bash: |
+      set -euo pipefail
+      terraform fmt -check -recursive
+      terraform -chdir=example init -backend=false -input=false
+      terraform -chdir=example validate
+    displayName: Static validation (not a release gate)
+# Authenticated example plan, policy checks and reviewed saved-plan apply are required
+# before release; this file intentionally does not pretend those integrations exist.
